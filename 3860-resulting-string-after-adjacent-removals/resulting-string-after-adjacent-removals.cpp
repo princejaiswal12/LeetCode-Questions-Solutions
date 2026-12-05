@@ -1,0 +1,28 @@
+
+class Solution {
+public:
+    string resultingString(string s) {
+
+        string st;
+
+        for (char ch : s) {
+
+            if (!st.empty()) {
+
+                char top = st.back();
+
+                if (abs(ch - top) == 1 ||
+                    (ch == 'a' && top == 'z') ||
+                    (ch == 'z' && top == 'a')) {
+
+                    st.pop_back();
+                    continue;
+                }
+            }
+
+            st.push_back(ch);
+        }
+
+        return st;
+    }
+};
